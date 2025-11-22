@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>juulink</title>
+    <meta name="description" content="works and sketches of juulink" />
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Syne (Complex) and Inter (Simple) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['Syne', 'sans-serif'],
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              bg: '#f2f2f2', // Off-white
+              ink: '#000000',
+            },
+            animation: {
+              'spin-slow': 'spin 12s linear infinite',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Custom Cursor for Desktop */
+      @media (pointer: fine) {
+        body {
+          /* SVG Data URI for a minimal tattoo needle/machine cursor */
+          cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="transform: rotate(-45deg)"><path d="M12 2 L12 22 M8 18 L16 18" stroke="black" stroke-width="1.5" fill="none"/></svg>') 12 12, auto;
+        }
+        a, button, .cursor-pointer {
+          cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="transform: rotate(-45deg)"><circle cx="12" cy="12" r="8" stroke="black" stroke-width="1.5" fill="none"/><path d="M12 8 L12 16" stroke="black" stroke-width="1.5"/></svg>') 12 12, pointer;
+        }
+      }
+
+      body {
+        background-color: #f2f2f2;
+        color: #000000;
+        font-family: 'Inter', sans-serif;
+        text-transform: lowercase;
+      }
+      
+      /* Force default cursor on text to avoid I-beam */
+      p, h1, h2, h3, h4, h5, h6, span, div {
+        cursor: inherit;
+      }
+
+      h1, h2, h3, h4, h5, h6, .font-display {
+        font-family: 'Syne', sans-serif;
+      }
+      
+      ::selection {
+        background: #000;
+        color: #f2f2f2;
+      }
+      
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #000; 
+      }
+      
+      .sharp {
+        border-radius: 0px;
+      }
+      
+      @keyframes scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .animate-scroll {
+        animation: scroll 20s linear infinite;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.24",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
